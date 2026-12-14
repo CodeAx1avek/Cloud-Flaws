@@ -196,7 +196,7 @@ Successfully identified the AWS S3 website hosting infrastructure and its region
 This exercise demonstrates how basic reconnaissance techniques can help security testers identify cloud infrastructure and understand potential cloud misconfigurations.
 
 ---
-## Level 2 – Exploring Publicly Accessible AWS S3 Bucket Permissions
+## Level 1 – Exploring Publicly Accessible AWS S3 Bucket Permissions
 
 ### Objective
 Understand how misconfigured Amazon S3 bucket permissions can allow unauthenticated users to list objects within a bucket.
@@ -264,3 +264,24 @@ The `--no-sign-request` option does not bypass AWS authentication or security co
 If the bucket explicitly allows the requested action for anonymous users, AWS grants access. Otherwise, the request is denied.
 
 This level demonstrates how overly permissive S3 bucket configurations can expose information to unauthenticated users.
+
+----
+### Level 1 – S3 Bucket Enumeration Using Cyberduck
+
+After identifying the `flaws.cloud` S3 bucket, Cyberduck was used to connect anonymously and browse its publicly accessible contents.
+
+**1. Cyberduck – S3 Bucket Enumeration**
+
+The Cyberduck application was configured with Amazon S3 and Anonymous Login enabled. After connecting to the target bucket, its accessible contents were displayed.
+
+![Cyberduck S3 Bucket Listing](https://github.com/user-attachments/assets/65ae02a6-c4c7-4bdb-968c-efd024917277)
+
+**2. Browser – Publicly Accessible S3 Bucket**
+
+The same bucket was also accessed directly through a web browser using its S3 endpoint. The browser displayed the publicly accessible bucket contents, confirming that unauthenticated users could enumerate the available objects.
+
+![Browser S3 Bucket Listing](https://github.com/user-attachments/assets/abaa01fb-cef6-4f42-bf3a-8d50ca6cf8f5)
+
+**Observation:**
+
+The S3 bucket allows unauthenticated users to list its contents. This indicates that public bucket listing permissions are enabled, potentially exposing stored object names and other information to external users.
