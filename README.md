@@ -196,8 +196,3 @@ Successfully identified the AWS S3 website hosting infrastructure and its region
 This exercise demonstrates how basic reconnaissance techniques can help security testers identify cloud infrastructure and understand potential cloud misconfigurations.
 
 ---
-
-<img width="1230" height="903" alt="image" src="https://github.com/user-attachments/assets/86eec82d-2262-43eb-9c35-b3606f74dcbc" />
-<img width="741" height="698" alt="image" src="https://github.com/user-attachments/assets/4a00225d-cece-4af5-84f6-4ad3a5d4cf2f" />
-<img width="1436" height="904" alt="image" src="https://github.com/user-attachments/assets/450e0865-0894-4434-b584-7862913f0484" />
-
