@@ -196,3 +196,71 @@ Successfully identified the AWS S3 website hosting infrastructure and its region
 This exercise demonstrates how basic reconnaissance techniques can help security testers identify cloud infrastructure and understand potential cloud misconfigurations.
 
 ---
+## Level 2 – Exploring Publicly Accessible AWS S3 Bucket Permissions
+
+### Objective
+Understand how misconfigured Amazon S3 bucket permissions can allow unauthenticated users to list objects within a bucket.
+
+### Command Used
+
+```bash
+aws s3 ls s3://flaws.cloud --no-sign-request
+```
+
+### Command Breakdown
+
+| Parameter | Description |
+|---|---|
+| `aws s3 ls` | Lists the contents of an S3 bucket or directory. |
+| `s3://flaws.cloud` | Specifies the target S3 bucket. |
+| `--no-sign-request` | Sends the request without AWS credentials or request signing. |
+
+### Why Does This Command Work?
+
+The command works because the target S3 bucket allows public listing through its bucket permissions.
+
+Normally, AWS S3 requires valid AWS credentials to access private buckets. However, if a bucket policy or ACL grants the `s3:ListBucket` permission to the public principal (`*`), unauthenticated users can list the bucket's contents.
+
+By using `--no-sign-request`, the AWS CLI sends an unsigned request. AWS evaluates the bucket's permissions and allows the request if public listing is permitted.
+
+**Key permission involved:**
+
+```json
+{
+  "Effect": "Allow",
+  "Principal": "*",
+  "Action": "s3:ListBucket",
+  "Resource": "arn:aws:s3:::flaws.cloud"
+}
+```
+
+*Note: This is an illustrative policy demonstrating the permission, not a verified copy of the target bucket's actual policy.*
+
+### Why Might This Command Not Work?
+
+The command may fail if:
+
+1. **Public Listing Is Disabled:** The bucket does not grant anonymous users `s3:ListBucket`.
+2. **Bucket Policy Restrictions:** The bucket policy explicitly denies public access or restricts access to specific principals.
+3. **S3 Block Public Access:** Account-level or bucket-level settings prevent public bucket policies or ACLs from granting access.
+4. **Incorrect Bucket Name:** The specified bucket does not exist or the name is incorrect.
+5. **Permission Restrictions:** The bucket may allow public object downloads through `s3:GetObject` but not public listing through `s3:ListBucket`.
+
+### Important Difference Between S3 Permissions
+
+| Permission | Purpose |
+|---|---|
+| `s3:ListBucket` | Allows users to list objects inside a bucket. |
+| `s3:GetObject` | Allows users to download or read individual objects. |
+| `s3:PutObject` | Allows users to upload objects. |
+| `s3:DeleteObject` | Allows users to delete objects. |
+
+**Important:** Public bucket listing and public object access are two different permissions. A bucket may prevent listing while still allowing access to objects when their exact keys are known.
+
+### Key Takeaway
+
+The `--no-sign-request` option does not bypass AWS authentication or security controls. It simply tells the AWS CLI not to use credentials or sign the request.
+
+If the bucket explicitly allows the requested action for anonymous users, AWS grants access. Otherwise, the request is denied.
+
+This level demonstrates how overly permissive S3 bucket configurations can expose information to unauthenticated users.
